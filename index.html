@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RM | Ali Tawfeeq — شروحات إدارة المخاطر</title>
 <meta name="description" content="فيديوهات شرح وحل معادلات لطلاب إدارة المخاطر واستمرارية الأعمال — Ali Alhejji">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:title" content="RM | Ali Tawfeeq — شروحات إدارة المخاطر">
+<meta property="og:description" content="فيديوهات حل معادلات وشرح مبسّط لطلاب Risk Management و Business Continuity">
+<meta property="og:image" content="https://alhejjialitawfeeq.github.io/rm-videos/logo.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e1420">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -13,6 +19,7 @@
     --accent:#e0a63b; --accent2:#3b82c4;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  html,body{overflow-x:hidden}
   body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
   a{color:inherit}
   .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
@@ -69,12 +76,36 @@
 
   footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
   footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .hero{display:flex;align-items:center;gap:40px;justify-content:space-between}
+  .hero-text{flex:1;min-width:0}
+  .logo{width:190px;height:190px;border-radius:50%;flex-shrink:0;
+    box-shadow:0 0 0 1px rgba(224,166,59,.35),0 0 0 10px rgba(224,166,59,.06),0 20px 50px rgba(0,0,0,.45)}
+  .section-title{display:flex;align-items:baseline;gap:12px;margin-top:40px}
+  .section-title h2{font-size:22px}
+  .section-title small{color:var(--muted);font-size:14px}
+  .about{margin:10px 0 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .about div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .about b{display:block;color:var(--accent);font-size:15px;margin-bottom:6px}
+  .about p{color:var(--muted);font-size:14px}
+  .thumb:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (max-width:720px){
+    header{padding:36px 0 28px}
+    .hero{flex-direction:column-reverse;align-items:flex-start;gap:20px}
+    .logo{width:96px;height:96px}
+    .grid{grid-template-columns:1fr}
+    .toolbar{flex-direction:column;align-items:stretch}
+    .chips{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;min-width:0;max-width:100%}
+    .grid{min-width:0}
+    .chip{white-space:nowrap}
+  }
+  @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="wrap">
+  <div class="wrap hero">
+   <div class="hero-text">
     <div class="tag">RM | ALI TAWFEEQ</div>
     <h1>شروحات <span>إدارة المخاطر</span><br>واستمرارية الأعمال</h1>
     <p class="sub">فيديوهات حل معادلات وشرح مبسّط لطلاب Risk Management و Business Continuity — من إعداد Ali Alhejji، طالب إدارة المخاطر في جامعة الإمام عبدالرحمن بن فيصل.</p>
@@ -87,15 +118,25 @@
       <a class="btn" href="https://ali-alhejji.netlify.app/" target="_blank" rel="noopener">موقعي الشخصي</a>
       <a class="btn" href="mailto:alhejjialitawfeeq@gmail.com">تواصل</a>
     </div>
+   </div>
+   <img class="logo" src="logo.png" alt="شعار RM | Ali Tawfeeq — Risk Management">
   </div>
 </header>
 
 <main class="wrap">
+  <div class="section-title"><h2>الشروحات</h2><small>اختر المادة أو ابحث عن الموضوع</small></div>
   <div class="toolbar">
     <input class="search" id="q" type="search" placeholder="ابحث عن شرح أو معادلة..." aria-label="بحث">
     <div class="chips" id="chips"></div>
   </div>
   <div class="grid" id="grid"></div>
+
+  <div class="section-title"><h2>عن الشروحات</h2></div>
+  <div class="about">
+    <div><b>حل خطوة بخطوة</b><p>كل فيديو يمشي على المعادلة من البداية للنهاية مع مثال محلول، عشان تفهم الطريقة مو بس الجواب.</p></div>
+    <div><b>مرتبة حسب المادة</b><p>الشروحات مقسمة حسب مواد تخصص Risk Management و Business Continuity، فتوصل للي تحتاجه بسرعة.</p></div>
+    <div><b>من طالب لطلاب</b><p>إعداد Ali Alhejji، طالب إدارة المخاطر واستمرارية الأعمال في جامعة الإمام عبدالرحمن بن فيصل.</p></div>
+  </div>
 </main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
