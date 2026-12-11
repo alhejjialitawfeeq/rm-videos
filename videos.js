@@ -6,7 +6,8 @@
 // code: رمز المادة كما في الجدول الجامعي (مثال: RIS400)
 // name: اسم المادة
 const COURSES = [
-  { code: "RISK310", name: "Risk Strategy and Decision Making" }
+  { code: "RISK310", name: "Risk Strategy and Decision Making" },
+  { code: "BIS311", name: "Risk Information Systems" }
 ];
 
 // ---------- الفيديوهات ----------
@@ -25,5 +26,11 @@ const VIDEOS = [
     course: "RISK310",
     description: "قرار فتح فرع جديد في الرياض: حساب EV بدون معلومات، EVPI، و EVII، وهل يستاهل شراء Market research report بتكلفة 70,000 SAR، مع Sensitivity analysis لو نزل احتمال High demand إلى 30%.",
     youtube: "https://youtu.be/DkZIOIPbuNc"
+  },
+  {
+    title: "حل Exercise 1: Data Quality — Four Pillars of RIS Integrity",
+    course: "BIS311",
+    description: "تدقيق 1,500 تقرير حوادث في Risk Information System وحساب نسبة Completeness و Accuracy و Timeliness و Consistency.",
+    youtube: "https://youtu.be/_9j0knLcvz0"
   }
 ];
