@@ -19,5 +19,11 @@ const VIDEOS = [
     course: "RISK310",
     description: "مقارنة استراتيجيتي High-risk و Low-risk stock مع رسوم وساطة 100 SAR، واختيار الأفضل لمستثمر Risk-averse بدالة U(W) = ln(W) عند W₀ = 2000 SAR.",
     youtube: "https://youtu.be/ClPjyA_Jf7Y"
+  },
+  {
+    title: "حل Exercise: Value of Information و Sensitivity Analysis",
+    course: "RISK310",
+    description: "قرار فتح فرع جديد في الرياض: حساب EV بدون معلومات، EVPI، و EVII، وهل يستاهل شراء Market research report بتكلفة 70,000 SAR، مع Sensitivity analysis لو نزل احتمال High demand إلى 30%.",
+    youtube: "https://youtu.be/DkZIOIPbuNc"
   }
 ];
