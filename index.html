@@ -6,6 +6,12 @@
 <title>RM | Ali Tawfeeq — شروحات إدارة المخاطر</title>
 <meta name="description" content="فيديوهات حل معادلات وشرح مبسّط لطلاب Risk Management و Business Continuity — Ali Alhejji">
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="canonical" href="https://alhejjialitawfeeq.github.io/rm-videos/">
+<meta property="og:url" content="https://alhejjialitawfeeq.github.io/rm-videos/">
+<meta property="og:image:width" content="440">
+<meta property="og:image:height" content="440">
+<meta name="twitter:card" content="summary">
 <meta property="og:title" content="RM | Ali Tawfeeq — شروحات إدارة المخاطر">
 <meta property="og:description" content="فيديوهات حل معادلات وشرح مبسّط لطلاب Risk Management و Business Continuity">
 <meta property="og:image" content="https://alhejjialitawfeeq.github.io/rm-videos/logo.png">
@@ -18,7 +24,7 @@
   :root{
     --bg:#f7f6f2; --surface:#ffffff; --line:#e4e1d8; --line-strong:#cfc9ba;
     --navy:#13294b; --navy-2:#1f3d68; --text:#13294b; --muted:#5d6b80;
-    --gold:#b8913e; --gold-soft:#f3ead6; --teal:#2f6f7e;
+    --gold:#b8913e; --gold-text:#85651f; --gold-soft:#f3ead6; --teal:#2f6f7e;
     --shadow:0 1px 2px rgba(19,41,75,.05),0 6px 20px rgba(19,41,75,.06);
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -33,10 +39,10 @@
     background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
   .hero{display:flex;align-items:center;gap:48px;justify-content:space-between}
   .hero-text{flex:1;min-width:0}
-  .tag{display:inline-block;font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.6px;
+  .tag{display:inline-block;font-size:13px;color:var(--gold-text);font-weight:600;letter-spacing:.6px;
     background:var(--gold-soft);padding:3px 12px;border-radius:99px;margin-bottom:16px}
   h1{font-size:clamp(28px,4.6vw,44px);line-height:1.3;font-weight:700;color:var(--navy)}
-  h1 span{color:var(--gold)}
+  h1 span{color:var(--gold-text)}
   .sub{color:var(--muted);margin-top:14px;max-width:600px;font-size:17px}
   .stats{display:flex;gap:32px;margin-top:26px;flex-wrap:wrap}
   .stat b{display:block;font-size:28px;line-height:1.2;color:var(--navy)}
@@ -63,7 +69,8 @@
   .course-tile:hover{border-color:var(--line-strong);box-shadow:var(--shadow);transform:translateY(-2px)}
   .course-tile .code{font-size:20px;font-weight:700;letter-spacing:.5px;color:var(--navy);direction:ltr;text-align:right}
   .course-tile .name{font-size:13px;color:var(--muted);line-height:1.5}
-  .course-tile .count{font-size:12px;color:var(--gold);font-weight:600;margin-top:6px}
+  .course-tile .count{font-size:12px;color:var(--gold-text);font-weight:600;margin-top:auto;padding-top:6px}
+  .course-tile .name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .course-tile[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);box-shadow:var(--shadow)}
   .course-tile[aria-pressed="true"] .code{color:#fff}
   .course-tile[aria-pressed="true"] .name{color:#c7d2e3}
@@ -72,9 +79,9 @@
 
   /* ---------- Toolbar ---------- */
   .toolbar{display:flex;gap:12px;align-items:center;margin:26px 0 18px;flex-wrap:wrap}
-  .search{flex:1;min-width:220px;padding:12px 16px;border-radius:12px;border:1px solid var(--line-strong);
+  .search{flex:1;min-width:220px;max-width:520px;padding:12px 16px;border-radius:12px;border:1px solid var(--line-strong);
     background:var(--surface);color:var(--text);font:inherit;font-size:15px;min-height:46px}
-  .search::placeholder{color:#8a95a6}
+  .search::placeholder{color:#6b7689}
   .result-note{color:var(--muted);font-size:14px}
   .clear{font:inherit;font-size:14px;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer;padding:6px}
 
@@ -83,17 +90,18 @@
   .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;
     display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
   .card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-  .thumb{position:relative;display:block;aspect-ratio:16/9;background:#e9edf3 center/cover no-repeat;cursor:pointer;border:0;width:100%}
-  .thumb.soon{cursor:default;display:grid;place-items:center;
+  .thumb{position:relative;display:block;aspect-ratio:16/9;background:#e9edf3;cursor:pointer;border:0;width:100%;padding:0;overflow:hidden}
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .thumb.soon{cursor:default;display:grid;place-items:center;aspect-ratio:auto;height:88px;
     background:linear-gradient(135deg,#eef1f6 0%,#f6f3ea 100%)}
   .thumb.soon span{color:var(--muted);font-size:14px;border:1px dashed var(--line-strong);padding:6px 14px;border-radius:8px;background:rgba(255,255,255,.6)}
-  .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;
+  .play{position:absolute;z-index:1;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;
     background:rgba(19,41,75,.92);display:grid;place-items:center;box-shadow:0 8px 24px rgba(19,41,75,.35)}
   .play::after{content:"";border-style:solid;border-width:11px 0 11px 18px;
     border-color:transparent transparent transparent #fff;margin-left:4px}
   .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-  .course-badge{align-self:flex-start;font-size:12px;font-weight:700;color:var(--gold);background:var(--gold-soft);
-    padding:2px 10px;border-radius:6px;direction:ltr;border:0;font-family:inherit;cursor:pointer}
+  .course-badge{align-self:flex-start;font-size:12px;font-weight:700;color:var(--gold-text);background:var(--gold-soft);
+    padding:4px 10px;min-height:28px;border-radius:6px;direction:ltr;border:0;font-family:inherit;cursor:pointer}
   .body h3{font-size:17px;line-height:1.5;color:var(--navy)}
   .body p{color:var(--muted);font-size:14px}
   .empty{text-align:center;color:var(--muted);padding:50px 0;grid-column:1/-1;
@@ -117,14 +125,17 @@
   footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px;background:#fff}
   footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  :focus-visible{outline:3px solid var(--navy-2);outline-offset:2px}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   @media (max-width:720px){
     header{padding:32px 0 30px}
     .hero{flex-direction:column-reverse;align-items:flex-start;gap:18px}
     .logo{width:104px;height:104px;border-radius:18px}
-    .courses{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .courses{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:8px;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}
+    .course-tile{flex:0 0 44%;scroll-snap-align:start}
+    .links .btn{flex:1 1 0;justify-content:center;padding:10px 6px;white-space:nowrap;font-size:13px}
+    .search{max-width:none}
     .grid{grid-template-columns:minmax(0,1fr)}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}.card:hover,.course-tile:hover{transform:none}}
@@ -139,8 +150,8 @@
       <h1>شروحات <span>إدارة المخاطر</span><br>واستمرارية الأعمال</h1>
       <p class="sub">فيديوهات حل معادلات وشرح مبسّط لطلاب <span class="ltr">Risk Management</span> و <span class="ltr">Business Continuity</span> — من إعداد Ali Alhejji، طالب إدارة المخاطر في جامعة الإمام عبدالرحمن بن فيصل.</p>
       <div class="stats">
-        <div class="stat"><b id="sVideos">0</b><small>فيديو منشور</small></div>
-        <div class="stat"><b id="sCourses">0</b><small>مادة</small></div>
+        <div class="stat" id="statVideos"><b id="sVideos">0</b><small id="lVideos">شرح منشور</small></div>
+        <div class="stat"><b id="sCourses">0</b><small id="lCourses">مادة</small></div>
       </div>
       <div class="links">
         <a class="btn primary" href="https://t.me/+LrCfQXjUvYdlNDk0" target="_blank" rel="noopener">قناة Telegram</a>
@@ -154,7 +165,7 @@
 
 <main class="wrap">
   <section aria-labelledby="coursesTitle">
-    <div class="section-title"><h2 id="coursesTitle">المواد</h2><small>اضغط على المادة تطلع لك شروحاتها</small></div>
+    <div class="section-title"><h2 id="coursesTitle">المواد</h2><small>اختر المادة لعرض شروحاتها</small></div>
     <div class="courses" id="courses"></div>
   </section>
 
@@ -171,8 +182,8 @@
   <section aria-labelledby="aboutTitle">
     <div class="section-title"><h2 id="aboutTitle">عن الشروحات</h2></div>
     <div class="about">
-      <div><b>حل خطوة بخطوة</b><p>كل فيديو يمشي على المعادلة من البداية للنهاية مع مثال محلول، عشان تفهم الطريقة مو بس الجواب.</p></div>
-      <div><b>مرتبة حسب المادة</b><p>اختر رمز مادتك من فوق، وتطلع لك كل الشروحات الخاصة فيها مباشرة.</p></div>
+      <div><b>حل خطوة بخطوة</b><p>كل فيديو يشرح المعادلة من البداية إلى النهاية مع مثال محلول، لفهم الطريقة وليس الإجابة فقط.</p></div>
+      <div><b>مرتبة حسب المادة</b><p>اختر رمز مادتك من الأعلى لتظهر لك جميع شروحاتها مباشرة.</p></div>
       <div><b>من طالب لطلاب</b><p>إعداد Ali Alhejji، طالب إدارة المخاطر واستمرارية الأعمال في جامعة الإمام عبدالرحمن بن فيصل.</p></div>
     </div>
   </section>
@@ -194,55 +205,87 @@
 <script>
 (function(){
   const ALL = "ALL";
+  const $ = id => document.getElementById(id);
   const norm = c => String(c || "").replace(/\s+/g, "").toUpperCase();
   const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  $("yr").textContent = new Date().getFullYear();
 
-  // يستخرج ID الفيديو من أي شكل رابط YouTube
-  function ytId(url){
-    if(!url) return null;
-    const u = String(url).trim();
-    const m = u.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/);
-    return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : null);
+  // لو ملف videos.js فيه خطأ كتابة، نوضح السبب بدل صفحة فاضية
+  if(typeof VIDEOS === "undefined" || typeof COURSES === "undefined"){
+    $("grid").innerHTML = '<div class="empty">تعذّر تحميل الشروحات حالياً. (للمالك: تحقق من ملف videos.js — غالباً فاصلة أو علامة تنصيص ناقصة)</div>';
+    $("statVideos").hidden = true;
+    console.error("videos.js لم يُحمّل: تأكد من صحة الصياغة (فواصل، أقواس، علامات تنصيص).");
+    return;
   }
 
-  const courses = (typeof COURSES !== "undefined" ? COURSES : []).map(c => ({...c, code: norm(c.code)}));
-  const items = (typeof VIDEOS !== "undefined" ? VIDEOS : []).map(v => ({...v, course: norm(v.course), id: ytId(v.youtube)}));
+  // يستخرج ID الفيديو ووقت البداية من أي شكل رابط YouTube
+  function parseYT(url){
+    if(!url) return {id: null};
+    const u = String(url).trim();
+    const m = u.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})(?![\w-])/);
+    const id = m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : null);
+    const t = (u.match(/[?&](?:t|start)=(\d+)/) || [])[1];
+    return {id, start: t ? +t : 0};
+  }
 
-  // أي مادة مذكورة في فيديو بس مو موجودة في COURSES تنضاف تلقائياً
+  // المواد: توحيد الرموز وحذف المكرر
+  const courses = [];
+  COURSES.forEach(c => {
+    const code = norm(c && c.code);
+    if(code && !courses.some(x => x.code === code)) courses.push({code, name: (c.name || "").trim()});
+  });
+
+  const items = VIDEOS.filter(Boolean).map((v, i) => {
+    const yt = parseYT(v.youtube);
+    if(v.youtube && String(v.youtube).trim() && !yt.id)
+      console.warn(`رابط YouTube غير صالح في الفيديو رقم ${i + 1} ("${v.title || ""}"): ${v.youtube}`);
+    return {title: v.title || "", description: v.description || "", course: norm(v.course), id: yt.id, start: yt.start, order: i};
+  });
+  // أي مادة مذكورة في فيديو ومو موجودة في COURSES تنضاف تلقائياً
   items.forEach(v => { if(v.course && !courses.some(c => c.code === v.course)) courses.push({code: v.course, name: ""}); });
+  // المنشور أولاً، وبعده "قريباً"
+  items.sort((a, b) => (!!b.id - !!a.id) || (a.order - b.order));
 
   const published = items.filter(v => v.id);
-  document.getElementById("sVideos").textContent = published.length;
-  document.getElementById("sCourses").textContent = courses.length;
-  document.getElementById("yr").textContent = new Date().getFullYear();
+  const plural = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : (n >= 3 && n <= 10) ? few : many;
+  $("sVideos").textContent = published.length;
+  $("lVideos").textContent = plural(published.length, "شرح منشور", "شرحان منشوران", "شروحات منشورة", "شرحاً منشوراً");
+  $("statVideos").hidden = published.length === 0;
+  $("sCourses").textContent = courses.length;
+  $("lCourses").textContent = plural(courses.length, "مادة", "مادتان", "مواد", "مادة");
 
-  // المادة المختارة من الرابط (?course=RIS400) عشان تقدر تشارك رابط مادة معيّنة
-  const params = new URLSearchParams(location.search);
-  let active = norm(params.get("course")) || ALL;
-  if(active !== ALL && !courses.some(c => c.code === active)) active = ALL;
-
-  const coursesEl = document.getElementById("courses");
   const countFor = code => items.filter(v => v.course === code && v.id).length;
-  const countLabel = n => n === 0 ? "قريباً" : n === 1 ? "فيديو واحد" : n === 2 ? "فيديوهين" : n <= 10 ? `${n} فيديوهات` : `${n} فيديو`;
+  const countLabel = n => n === 0 ? "قريباً" : n === 1 ? "شرح واحد" : n === 2 ? "شرحان" : n <= 10 ? `${n} شروحات` : `${n} شرحاً`;
 
+  const readCourse = () => {
+    const c = norm(new URLSearchParams(location.search).get("course"));
+    return c && courses.some(x => x.code === c) ? c : ALL;
+  };
+  let active = readCourse();
+
+  const coursesEl = $("courses");
   function renderCourses(){
-    const tiles = [{code: ALL, name: "كل الشروحات", n: published.length}, ...courses.map(c => ({...c, n: countFor(c.code)}))];
+    const tiles = [{code: ALL, name: "جميع الشروحات", n: published.length}, ...courses.map(c => ({...c, n: countFor(c.code)}))];
     coursesEl.innerHTML = tiles.map(t => `
       <button type="button" class="course-tile${t.code === ALL ? " all" : ""}" data-code="${esc(t.code)}" aria-pressed="${t.code === active}">
         <span class="code">${t.code === ALL ? "الكل" : esc(t.code)}</span>
-        ${t.name ? `<span class="name">${esc(t.name)}</span>` : ""}
-        <span class="count">${countLabel(t.n)}</span>
+        ${t.name ? `<span class="name" dir="auto">${esc(t.name)}</span>` : ""}
+        ${t.code === ALL && t.n === 0 ? "" : `<span class="count">${countLabel(t.n)}</span>`}
       </button>`).join("");
+    const on = coursesEl.querySelector('[aria-pressed="true"]');
+    if(on && coursesEl.scrollWidth > coursesEl.clientWidth) coursesEl.scrollLeft += on.getBoundingClientRect().left - coursesEl.getBoundingClientRect().left - (coursesEl.clientWidth - on.offsetWidth) / 2;
   }
 
   function setCourse(code, scroll){
+    if(code === active) return;
     active = code;
     const url = new URL(location.href);
     if(code === ALL) url.searchParams.delete("course"); else url.searchParams.set("course", code);
-    history.replaceState(null, "", url);
+    history.pushState(null, "", url);
     renderCourses(); render();
-    if(scroll) document.getElementById("videosTitle").scrollIntoView({behavior: "smooth", block: "start"});
+    if(scroll) $("videosTitle").scrollIntoView({behavior: "smooth", block: "start"});
   }
+  window.addEventListener("popstate", () => { active = readCourse(); renderCourses(); render(); });
 
   coursesEl.addEventListener("click", e => {
     const b = e.target.closest(".course-tile"); if(!b) return;
@@ -251,22 +294,23 @@
   });
 
   function render(){
-    const q = document.getElementById("q").value.trim().toLowerCase();
+    const raw = $("q").value.trim(), q = raw.toLowerCase();
     const list = items.filter(v =>
       (active === ALL || v.course === active) &&
       (!q || `${v.title} ${v.description} ${v.course}`.toLowerCase().includes(q)));
 
-    const note = document.getElementById("note");
+    const note = $("note");
     const parts = [];
     if(active !== ALL) parts.push(`المادة: <bdi>${esc(active)}</bdi>`);
-    if(q) parts.push(`البحث: "${esc(q)}"`);
-    note.innerHTML = parts.length ? `${parts.join(" · ")} — ${list.length} نتيجة <button type="button" class="clear" id="clear">إلغاء الفلتر</button>` : "";
-    const clr = document.getElementById("clear");
-    if(clr) clr.onclick = () => { document.getElementById("q").value = ""; setCourse(ALL, false); };
+    if(raw) parts.push(`البحث: "<bdi>${esc(raw)}</bdi>"`);
+    const pub = list.filter(v => v.id).length;
+    note.innerHTML = parts.length ? `${parts.join(" · ")} — ${countLabel(pub) === "قريباً" ? "لا توجد شروحات منشورة" : countLabel(pub)} <button type="button" class="clear" id="clear">إلغاء الفلتر</button>` : "";
+    const clr = $("clear");
+    if(clr) clr.onclick = () => { $("q").value = ""; if(active === ALL) render(); else setCourse(ALL, false); };
 
-    const grid = document.getElementById("grid");
+    const grid = $("grid");
     if(!list.length){
-      grid.innerHTML = `<div class="empty">${active !== ALL && !q ? "ما فيه شروحات لهذي المادة للحين — قريباً إن شاء الله" : "ما فيه نتائج مطابقة"}</div>`;
+      grid.innerHTML = `<div class="empty">${active !== ALL && !q ? "لا توجد شروحات لهذه المادة حالياً — قريباً إن شاء الله" : "لا توجد نتائج مطابقة"}</div>`;
       return;
     }
     grid.innerHTML = list.map(v => {
@@ -274,26 +318,27 @@
       return `
       <article class="card">
         ${v.id
-          ? `<button type="button" class="thumb" data-id="${v.id}" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)" aria-label="تشغيل: ${esc(v.title)}"><span class="play" aria-hidden="true"></span></button>`
+          ? `<button type="button" class="thumb" data-id="${v.id}" data-start="${v.start}" aria-label="تشغيل: ${esc(v.title)}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span class="play" aria-hidden="true"></span></button>`
           : `<div class="thumb soon"><span>قريباً</span></div>`}
         <div class="body">
           ${v.course ? `<button type="button" class="course-badge" data-code="${esc(v.course)}" title="${esc(c && c.name || v.course)}">${esc(v.course)}</button>` : ""}
-          <h3>${esc(v.title)}</h3>
-          <p>${esc(v.description)}</p>
+          <h3 dir="auto">${esc(v.title)}</h3>
+          ${v.description ? `<p dir="auto">${esc(v.description)}</p>` : ""}
         </div>
       </article>`;
     }).join("");
   }
 
   // ---------- المشغّل ----------
-  const modal = document.getElementById("modal"), player = document.getElementById("player"), closeBtn = document.getElementById("close");
+  const modal = $("modal"), player = $("player"), closeBtn = $("close");
   let lastFocus = null;
-  document.getElementById("grid").addEventListener("click", e => {
+  $("grid").addEventListener("click", e => {
     const badge = e.target.closest(".course-badge");
     if(badge){ setCourse(badge.dataset.code, true); return; }
     const t = e.target.closest(".thumb[data-id]"); if(!t) return;
     lastFocus = t;
-    player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${t.dataset.id}?autoplay=1&rel=0&modestbranding=1" title="مشغّل الفيديو" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    const start = +t.dataset.start ? `&start=${+t.dataset.start}` : "";
+    player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${t.dataset.id}?autoplay=1&rel=0&modestbranding=1${start}" title="مشغّل الفيديو" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
     closeBtn.focus();
@@ -307,11 +352,17 @@
   closeBtn.onclick = closeModal;
   modal.addEventListener("click", e => { if(e.target === modal) closeModal(); });
   document.addEventListener("keydown", e => {
+    if(!modal.classList.contains("open")) return;
     if(e.key === "Escape") closeModal();
-    if(e.key === "Tab" && modal.classList.contains("open")){ e.preventDefault(); closeBtn.focus(); }
+    if(e.key === "Tab"){
+      // التنقل بين زر الإغلاق والمشغّل فقط
+      const frame = player.querySelector("iframe");
+      e.preventDefault();
+      (document.activeElement === closeBtn && frame ? frame : closeBtn).focus();
+    }
   });
 
-  document.getElementById("q").addEventListener("input", render);
+  $("q").addEventListener("input", render);
   renderCourses(); render();
 })();
 </script>
