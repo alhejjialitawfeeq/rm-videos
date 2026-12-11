@@ -57,5 +57,11 @@ const VIDEOS = [
     course: "RISK408",
     description: "حادث إقليمي يعطّل عدة وظائف 12 ساعة: تقييم الأثر على مقياس 1–5 بأوزان Financial و Operational و Reputational و Regulatory، وحساب Priority Index، وتحديد MTD و RTO و RPO لأعلى وظيفتين.",
     youtube: "https://youtu.be/yhqi3pPPO2s"
+  },
+  {
+    title: "حل Final Practice Exam – Question 2: Inherent و Residual Risk بـ 5×5 Risk Matrix",
+    course: "BIS311",
+    description: "تقييم خطر Conveyor Belt Failure قبل وبعد Preventive maintenance: حساب Inherent و Residual risk score وتصنيفهم، وشرح Risk migration وهل الـ Control خفّض Likelihood أو Impact.",
+    youtube: "https://youtu.be/wwG5LDptmWI"
   }
 ];
