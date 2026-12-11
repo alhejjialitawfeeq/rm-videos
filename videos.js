@@ -63,5 +63,11 @@ const VIDEOS = [
     course: "BIS311",
     description: "تقييم خطر Conveyor Belt Failure قبل وبعد Preventive maintenance: حساب Inherent و Residual risk score وتصنيفهم، وشرح Risk migration وهل الـ Control خفّض Likelihood أو Impact.",
     youtube: "https://youtu.be/wwG5LDptmWI"
+  },
+  {
+    title: "حل Exercise 2: Architecture Priority Score (APS)",
+    course: "BIS311",
+    description: "اعتماد Architecture جديدة لـ Risk Management Information System: حساب APS من Influence weight و Satisfaction rating لثلاث فئات Stakeholders.",
+    youtube: "https://youtu.be/ckZWUjrR034"
   }
 ];
