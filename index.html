@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RM | Ali Tawfeeq — شروحات إدارة المخاطر</title>
+<meta name="description" content="فيديوهات شرح وحل معادلات لطلاب إدارة المخاطر واستمرارية الأعمال — Ali Alhejji">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e1420; --panel:#151d2c; --line:#24304a; --text:#e8edf6; --muted:#93a1bb;
+    --accent:#e0a63b; --accent2:#3b82c4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  header{padding:56px 0 36px;border-bottom:1px solid var(--line);
+    background:radial-gradient(ellipse at 80% 0%,rgba(224,166,59,.12),transparent 60%)}
+  .tag{display:inline-block;font-size:13px;color:var(--accent);border:1px solid rgba(224,166,59,.4);
+    padding:3px 12px;border-radius:99px;margin-bottom:16px;letter-spacing:.5px}
+  h1{font-size:clamp(28px,5vw,44px);line-height:1.25;font-weight:700}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--muted);margin-top:12px;max-width:620px;font-size:17px}
+  .stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+  .stat b{display:block;font-size:26px;color:var(--text)}
+  .stat small{color:var(--muted);font-size:13px}
+  .links{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:10px;
+    text-decoration:none;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--panel)}
+  .btn.primary{background:var(--accent);color:#1a1205;border-color:var(--accent)}
+  .btn:hover{filter:brightness(1.1)}
+
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:32px 0 22px}
+  .search{flex:1;min-width:220px;padding:11px 16px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel);color:var(--text);font:inherit;font-size:15px}
+  .search:focus{outline:2px solid var(--accent2);border-color:transparent}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;
+    color:var(--muted);font:inherit;font-size:13px;cursor:pointer}
+  .chip.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:60px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+  .card:hover{transform:translateY(-3px);border-color:#34466b}
+  .thumb{position:relative;aspect-ratio:16/9;background:#0b111b center/cover no-repeat;cursor:pointer;border:0;width:100%}
+  .thumb.soon{cursor:default;display:grid;place-items:center;
+    background:linear-gradient(135deg,#1b2740,#101827)}
+  .thumb.soon span{color:var(--muted);font-size:14px;border:1px dashed var(--line);padding:6px 14px;border-radius:8px}
+  .play{position:absolute;inset:0;margin:auto;width:62px;height:62px;border-radius:50%;
+    background:rgba(224,166,59,.95);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+  .play::after{content:"";border-style:solid;border-width:11px 0 11px 18px;
+    border-color:transparent transparent transparent #1a1205;margin-left:4px}
+  .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .course{font-size:12px;color:var(--accent);font-weight:500;direction:ltr;text-align:right}
+  .body h3{font-size:17px;line-height:1.45}
+  .body p{color:var(--muted);font-size:14px}
+  .empty{text-align:center;color:var(--muted);padding:50px 0;grid-column:1/-1}
+
+  .modal{position:fixed;inset:0;background:rgba(5,8,14,.88);display:none;place-items:center;padding:20px;z-index:10}
+  .modal.open{display:grid}
+  .player{width:min(960px,100%);aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+  .player iframe{width:100%;height:100%;border:0}
+  .close{position:absolute;top:18px;left:18px;width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:22px;cursor:pointer}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="tag">RM | ALI TAWFEEQ</div>
+    <h1>شروحات <span>إدارة المخاطر</span><br>واستمرارية الأعمال</h1>
+    <p class="sub">فيديوهات حل معادلات وشرح مبسّط لطلاب Risk Management و Business Continuity — من إعداد Ali Alhejji، طالب إدارة المخاطر في جامعة الإمام عبدالرحمن بن فيصل.</p>
+    <div class="stats">
+      <div class="stat"><b id="sVideos">0</b><small>فيديو منشور</small></div>
+      <div class="stat"><b id="sCourses">0</b><small>مادة</small></div>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="https://t.me/" target="_blank" rel="noopener" id="tgLink">قناة Telegram</a>
+      <a class="btn" href="https://ali-alhejji.netlify.app/" target="_blank" rel="noopener">موقعي الشخصي</a>
+      <a class="btn" href="mailto:alhejjialitawfeeq@gmail.com">تواصل</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <input class="search" id="q" type="search" placeholder="ابحث عن شرح أو معادلة..." aria-label="بحث">
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <button class="close" id="close" aria-label="إغلاق">×</button>
+  <div class="player" id="player"></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Ali Alhejji — RM | ALI TAWFEEQ</span>
+    <span>Risk Management · Business Continuity · GRC</span>
+  </div>
+</footer>
+
+<script src="videos.js"></script>
+<script>
+  // يستخرج ID الفيديو من أي شكل رابط YouTube
+  function ytId(url){
+    if(!url) return null;
+    const m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);
+    return m ? m[1] : (/^[\w-]{11}$/.test(url.trim()) ? url.trim() : null);
+  }
+
+  const items = VIDEOS.map(v => ({...v, id: ytId(v.youtube)}));
+  const courses = [...new Set(items.map(v => v.course).filter(Boolean))];
+  let active = "الكل";
+
+  document.getElementById("sVideos").textContent = items.filter(v => v.id).length;
+  document.getElementById("sCourses").textContent = courses.length;
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  const chips = document.getElementById("chips");
+  ["الكل", ...courses].forEach(c => {
+    const b = document.createElement("button");
+    b.className = "chip" + (c === active ? " on" : "");
+    b.textContent = c;
+    b.onclick = () => { active = c; [...chips.children].forEach(x => x.classList.toggle("on", x === b)); render(); };
+    chips.appendChild(b);
+  });
+
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+
+  function render(){
+    const q = document.getElementById("q").value.trim().toLowerCase();
+    const list = items.filter(v =>
+      (active === "الكل" || v.course === active) &&
+      (!q || (v.title + " " + v.description + " " + v.course).toLowerCase().includes(q)));
+    const grid = document.getElementById("grid");
+    if(!list.length){ grid.innerHTML = '<div class="empty">ما فيه نتائج مطابقة</div>'; return; }
+    grid.innerHTML = list.map(v => `
+      <article class="card">
+        ${v.id
+          ? `<button class="thumb" data-id="${v.id}" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)" aria-label="تشغيل ${esc(v.title)}"><span class="play"></span></button>`
+          : `<div class="thumb soon"><span>قريباً</span></div>`}
+        <div class="body">
+          <div class="course">${esc(v.course)}</div>
+          <h3>${esc(v.title)}</h3>
+          <p>${esc(v.description)}</p>
+        </div>
+      </article>`).join("");
+  }
+
+  const modal = document.getElementById("modal"), player = document.getElementById("player");
+  document.getElementById("grid").addEventListener("click", e => {
+    const t = e.target.closest(".thumb[data-id]"); if(!t) return;
+    player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${t.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    modal.classList.add("open");
+  });
+  function closeModal(){ modal.classList.remove("open"); player.innerHTML = ""; }
+  document.getElementById("close").onclick = closeModal;
+  modal.addEventListener("click", e => { if(e.target === modal) closeModal(); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
+  document.getElementById("q").addEventListener("input", render);
+  render();
+</script>
+</body>
+</html>
