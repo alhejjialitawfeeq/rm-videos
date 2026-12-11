@@ -4,142 +4,181 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RM | Ali Tawfeeq — شروحات إدارة المخاطر</title>
-<meta name="description" content="فيديوهات شرح وحل معادلات لطلاب إدارة المخاطر واستمرارية الأعمال — Ali Alhejji">
+<meta name="description" content="فيديوهات حل معادلات وشرح مبسّط لطلاب Risk Management و Business Continuity — Ali Alhejji">
 <link rel="icon" type="image/png" href="favicon.png">
 <meta property="og:title" content="RM | Ali Tawfeeq — شروحات إدارة المخاطر">
 <meta property="og:description" content="فيديوهات حل معادلات وشرح مبسّط لطلاب Risk Management و Business Continuity">
 <meta property="og:image" content="https://alhejjialitawfeeq.github.io/rm-videos/logo.png">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0e1420">
+<meta name="theme-color" content="#f7f6f2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0e1420; --panel:#151d2c; --line:#24304a; --text:#e8edf6; --muted:#93a1bb;
-    --accent:#e0a63b; --accent2:#3b82c4;
+    --bg:#f7f6f2; --surface:#ffffff; --line:#e4e1d8; --line-strong:#cfc9ba;
+    --navy:#13294b; --navy-2:#1f3d68; --text:#13294b; --muted:#5d6b80;
+    --gold:#b8913e; --gold-soft:#f3ead6; --teal:#2f6f7e;
+    --shadow:0 1px 2px rgba(19,41,75,.05),0 6px 20px rgba(19,41,75,.06);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{overflow-x:hidden}
   body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
   a{color:inherit}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .ltr{direction:ltr;unicode-bidi:isolate}
 
-  header{padding:56px 0 36px;border-bottom:1px solid var(--line);
-    background:radial-gradient(ellipse at 80% 0%,rgba(224,166,59,.12),transparent 60%)}
-  .tag{display:inline-block;font-size:13px;color:var(--accent);border:1px solid rgba(224,166,59,.4);
-    padding:3px 12px;border-radius:99px;margin-bottom:16px;letter-spacing:.5px}
-  h1{font-size:clamp(28px,5vw,44px);line-height:1.25;font-weight:700}
-  h1 span{color:var(--accent)}
-  .sub{color:var(--muted);margin-top:12px;max-width:620px;font-size:17px}
-  .stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
-  .stat b{display:block;font-size:26px;color:var(--text)}
+  /* ---------- Header ---------- */
+  header{padding:52px 0 44px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+  .hero{display:flex;align-items:center;gap:48px;justify-content:space-between}
+  .hero-text{flex:1;min-width:0}
+  .tag{display:inline-block;font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.6px;
+    background:var(--gold-soft);padding:3px 12px;border-radius:99px;margin-bottom:16px}
+  h1{font-size:clamp(28px,4.6vw,44px);line-height:1.3;font-weight:700;color:var(--navy)}
+  h1 span{color:var(--gold)}
+  .sub{color:var(--muted);margin-top:14px;max-width:600px;font-size:17px}
+  .stats{display:flex;gap:32px;margin-top:26px;flex-wrap:wrap}
+  .stat b{display:block;font-size:28px;line-height:1.2;color:var(--navy)}
   .stat small{color:var(--muted);font-size:13px}
   .links{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:10px;
-    text-decoration:none;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--panel)}
-  .btn.primary{background:var(--accent);color:#1a1205;border-color:var(--accent)}
-  .btn:hover{filter:brightness(1.1)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;min-height:44px;
+    text-decoration:none;font-size:14px;font-weight:600;border:1px solid var(--line-strong);background:var(--surface);color:var(--navy)}
+  .btn:hover{border-color:var(--navy)}
+  .btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .btn.primary:hover{background:var(--navy-2)}
+  .logo{width:220px;height:220px;border-radius:24px;flex-shrink:0;background:#fbf9fa;
+    border:1px solid var(--line);box-shadow:var(--shadow)}
 
-  .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:32px 0 22px}
-  .search{flex:1;min-width:220px;padding:11px 16px;border-radius:10px;border:1px solid var(--line);
-    background:var(--panel);color:var(--text);font:inherit;font-size:15px}
-  .search:focus{outline:2px solid var(--accent2);border-color:transparent}
-  .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;
-    color:var(--muted);font:inherit;font-size:13px;cursor:pointer}
-  .chip.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
+  /* ---------- Sections ---------- */
+  .section-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:44px 0 16px}
+  .section-title h2{font-size:22px;color:var(--navy)}
+  .section-title small{color:var(--muted);font-size:14px}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:60px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
-    display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
-  .card:hover{transform:translateY(-3px);border-color:#34466b}
-  .thumb{position:relative;aspect-ratio:16/9;background:#0b111b center/cover no-repeat;cursor:pointer;border:0;width:100%}
+  /* ---------- Course tiles ---------- */
+  .courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+  .course-tile{text-align:right;font:inherit;cursor:pointer;background:var(--surface);color:var(--text);
+    border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:4px;
+    transition:border-color .15s,box-shadow .15s,transform .15s;position:relative}
+  .course-tile:hover{border-color:var(--line-strong);box-shadow:var(--shadow);transform:translateY(-2px)}
+  .course-tile .code{font-size:20px;font-weight:700;letter-spacing:.5px;color:var(--navy);direction:ltr;text-align:right}
+  .course-tile .name{font-size:13px;color:var(--muted);line-height:1.5}
+  .course-tile .count{font-size:12px;color:var(--gold);font-weight:600;margin-top:6px}
+  .course-tile[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);box-shadow:var(--shadow)}
+  .course-tile[aria-pressed="true"] .code{color:#fff}
+  .course-tile[aria-pressed="true"] .name{color:#c7d2e3}
+  .course-tile[aria-pressed="true"] .count{color:#e2c47f}
+  .course-tile.all .code{font-size:18px;direction:rtl}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{display:flex;gap:12px;align-items:center;margin:26px 0 18px;flex-wrap:wrap}
+  .search{flex:1;min-width:220px;padding:12px 16px;border-radius:12px;border:1px solid var(--line-strong);
+    background:var(--surface);color:var(--text);font:inherit;font-size:15px;min-height:46px}
+  .search::placeholder{color:#8a95a6}
+  .result-note{color:var(--muted);font-size:14px}
+  .clear{font:inherit;font-size:14px;color:var(--navy);background:none;border:0;text-decoration:underline;cursor:pointer;padding:6px}
+
+  /* ---------- Video cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .thumb{position:relative;display:block;aspect-ratio:16/9;background:#e9edf3 center/cover no-repeat;cursor:pointer;border:0;width:100%}
   .thumb.soon{cursor:default;display:grid;place-items:center;
-    background:linear-gradient(135deg,#1b2740,#101827)}
-  .thumb.soon span{color:var(--muted);font-size:14px;border:1px dashed var(--line);padding:6px 14px;border-radius:8px}
-  .play{position:absolute;inset:0;margin:auto;width:62px;height:62px;border-radius:50%;
-    background:rgba(224,166,59,.95);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+    background:linear-gradient(135deg,#eef1f6 0%,#f6f3ea 100%)}
+  .thumb.soon span{color:var(--muted);font-size:14px;border:1px dashed var(--line-strong);padding:6px 14px;border-radius:8px;background:rgba(255,255,255,.6)}
+  .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;
+    background:rgba(19,41,75,.92);display:grid;place-items:center;box-shadow:0 8px 24px rgba(19,41,75,.35)}
   .play::after{content:"";border-style:solid;border-width:11px 0 11px 18px;
-    border-color:transparent transparent transparent #1a1205;margin-left:4px}
+    border-color:transparent transparent transparent #fff;margin-left:4px}
   .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-  .course{font-size:12px;color:var(--accent);font-weight:500;direction:ltr;text-align:right}
-  .body h3{font-size:17px;line-height:1.45}
+  .course-badge{align-self:flex-start;font-size:12px;font-weight:700;color:var(--gold);background:var(--gold-soft);
+    padding:2px 10px;border-radius:6px;direction:ltr;border:0;font-family:inherit;cursor:pointer}
+  .body h3{font-size:17px;line-height:1.5;color:var(--navy)}
   .body p{color:var(--muted);font-size:14px}
-  .empty{text-align:center;color:var(--muted);padding:50px 0;grid-column:1/-1}
+  .empty{text-align:center;color:var(--muted);padding:50px 0;grid-column:1/-1;
+    border:1px dashed var(--line-strong);border-radius:16px;background:var(--surface)}
 
-  .modal{position:fixed;inset:0;background:rgba(5,8,14,.88);display:none;place-items:center;padding:20px;z-index:10}
+  /* ---------- About ---------- */
+  .about{margin-bottom:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .about div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .about b{display:block;color:var(--navy);font-size:16px;margin-bottom:6px}
+  .about b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--gold);margin-left:8px;vertical-align:middle}
+  .about p{color:var(--muted);font-size:14px}
+
+  /* ---------- Modal ---------- */
+  .modal{position:fixed;inset:0;background:rgba(10,20,38,.86);display:none;place-items:center;padding:20px;z-index:10}
   .modal.open{display:grid}
   .player{width:min(960px,100%);aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
   .player iframe{width:100%;height:100%;border:0}
-  .close{position:absolute;top:18px;left:18px;width:42px;height:42px;border-radius:50%;
-    border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:22px;cursor:pointer}
+  .close{position:absolute;top:18px;left:18px;width:44px;height:44px;border-radius:50%;
+    border:0;background:#fff;color:var(--navy);font-size:24px;line-height:1;cursor:pointer}
 
-  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px;background:#fff}
   footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .hero{display:flex;align-items:center;gap:40px;justify-content:space-between}
-  .hero-text{flex:1;min-width:0}
-  .logo{width:190px;height:190px;border-radius:50%;flex-shrink:0;
-    box-shadow:0 0 0 1px rgba(224,166,59,.35),0 0 0 10px rgba(224,166,59,.06),0 20px 50px rgba(0,0,0,.45)}
-  .section-title{display:flex;align-items:baseline;gap:12px;margin-top:40px}
-  .section-title h2{font-size:22px}
-  .section-title small{color:var(--muted);font-size:14px}
-  .about{margin:10px 0 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-  .about div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
-  .about b{display:block;color:var(--accent);font-size:15px;margin-bottom:6px}
-  .about p{color:var(--muted);font-size:14px}
-  .thumb:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
   @media (max-width:720px){
-    header{padding:36px 0 28px}
-    .hero{flex-direction:column-reverse;align-items:flex-start;gap:20px}
-    .logo{width:96px;height:96px}
-    .grid{grid-template-columns:1fr}
-    .toolbar{flex-direction:column;align-items:stretch}
-    .chips{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;min-width:0;max-width:100%}
-    .grid{min-width:0}
-    .chip{white-space:nowrap}
+    header{padding:32px 0 30px}
+    .hero{flex-direction:column-reverse;align-items:flex-start;gap:18px}
+    .logo{width:104px;height:104px;border-radius:18px}
+    .courses{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid{grid-template-columns:minmax(0,1fr)}
   }
-  @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}.card:hover,.course-tile:hover{transform:none}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap hero">
-   <div class="hero-text">
-    <div class="tag">RM | ALI TAWFEEQ</div>
-    <h1>شروحات <span>إدارة المخاطر</span><br>واستمرارية الأعمال</h1>
-    <p class="sub">فيديوهات حل معادلات وشرح مبسّط لطلاب Risk Management و Business Continuity — من إعداد Ali Alhejji، طالب إدارة المخاطر في جامعة الإمام عبدالرحمن بن فيصل.</p>
-    <div class="stats">
-      <div class="stat"><b id="sVideos">0</b><small>فيديو منشور</small></div>
-      <div class="stat"><b id="sCourses">0</b><small>مادة</small></div>
+    <div class="hero-text">
+      <div class="tag">RM | ALI TAWFEEQ</div>
+      <h1>شروحات <span>إدارة المخاطر</span><br>واستمرارية الأعمال</h1>
+      <p class="sub">فيديوهات حل معادلات وشرح مبسّط لطلاب <span class="ltr">Risk Management</span> و <span class="ltr">Business Continuity</span> — من إعداد Ali Alhejji، طالب إدارة المخاطر في جامعة الإمام عبدالرحمن بن فيصل.</p>
+      <div class="stats">
+        <div class="stat"><b id="sVideos">0</b><small>فيديو منشور</small></div>
+        <div class="stat"><b id="sCourses">0</b><small>مادة</small></div>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="https://t.me/+LrCfQXjUvYdlNDk0" target="_blank" rel="noopener">قناة Telegram</a>
+        <a class="btn" href="https://ali-alhejji.netlify.app/" target="_blank" rel="noopener">موقعي الشخصي</a>
+        <a class="btn" href="mailto:alhejjialitawfeeq@gmail.com">تواصل</a>
+      </div>
     </div>
-    <div class="links">
-      <a class="btn primary" href="https://t.me/+LrCfQXjUvYdlNDk0" target="_blank" rel="noopener" id="tgLink">قناة Telegram</a>
-      <a class="btn" href="https://ali-alhejji.netlify.app/" target="_blank" rel="noopener">موقعي الشخصي</a>
-      <a class="btn" href="mailto:alhejjialitawfeeq@gmail.com">تواصل</a>
-    </div>
-   </div>
-   <img class="logo" src="logo.png" alt="شعار RM | Ali Tawfeeq — Risk Management">
+    <img class="logo" src="logo.png" width="220" height="220" alt="شعار RM | Ali Tawfeeq — Risk Management">
   </div>
 </header>
 
 <main class="wrap">
-  <div class="section-title"><h2>الشروحات</h2><small>اختر المادة أو ابحث عن الموضوع</small></div>
-  <div class="toolbar">
-    <input class="search" id="q" type="search" placeholder="ابحث عن شرح أو معادلة..." aria-label="بحث">
-    <div class="chips" id="chips"></div>
-  </div>
-  <div class="grid" id="grid"></div>
+  <section aria-labelledby="coursesTitle">
+    <div class="section-title"><h2 id="coursesTitle">المواد</h2><small>اضغط على المادة تطلع لك شروحاتها</small></div>
+    <div class="courses" id="courses"></div>
+  </section>
 
-  <div class="section-title"><h2>عن الشروحات</h2></div>
-  <div class="about">
-    <div><b>حل خطوة بخطوة</b><p>كل فيديو يمشي على المعادلة من البداية للنهاية مع مثال محلول، عشان تفهم الطريقة مو بس الجواب.</p></div>
-    <div><b>مرتبة حسب المادة</b><p>الشروحات مقسمة حسب مواد تخصص Risk Management و Business Continuity، فتوصل للي تحتاجه بسرعة.</p></div>
-    <div><b>من طالب لطلاب</b><p>إعداد Ali Alhejji، طالب إدارة المخاطر واستمرارية الأعمال في جامعة الإمام عبدالرحمن بن فيصل.</p></div>
-  </div>
+  <section aria-labelledby="videosTitle">
+    <div class="section-title"><h2 id="videosTitle">الشروحات</h2></div>
+    <div class="toolbar">
+      <label class="sr-only" for="q">بحث</label>
+      <input class="search" id="q" type="search" placeholder="ابحث عن شرح أو معادلة..." autocomplete="off">
+      <span class="result-note" id="note" aria-live="polite"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section aria-labelledby="aboutTitle">
+    <div class="section-title"><h2 id="aboutTitle">عن الشروحات</h2></div>
+    <div class="about">
+      <div><b>حل خطوة بخطوة</b><p>كل فيديو يمشي على المعادلة من البداية للنهاية مع مثال محلول، عشان تفهم الطريقة مو بس الجواب.</p></div>
+      <div><b>مرتبة حسب المادة</b><p>اختر رمز مادتك من فوق، وتطلع لك كل الشروحات الخاصة فيها مباشرة.</p></div>
+      <div><b>من طالب لطلاب</b><p>إعداد Ali Alhejji، طالب إدارة المخاطر واستمرارية الأعمال في جامعة الإمام عبدالرحمن بن فيصل.</p></div>
+    </div>
+  </section>
 </main>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="مشغّل الفيديو">
   <button class="close" id="close" aria-label="إغلاق">×</button>
   <div class="player" id="player"></div>
 </div>
@@ -147,70 +186,134 @@
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> Ali Alhejji — RM | ALI TAWFEEQ</span>
-    <span>Risk Management · Business Continuity · GRC</span>
+    <span class="ltr">Risk Management · Business Continuity · GRC</span>
   </div>
 </footer>
 
 <script src="videos.js"></script>
 <script>
+(function(){
+  const ALL = "ALL";
+  const norm = c => String(c || "").replace(/\s+/g, "").toUpperCase();
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+
   // يستخرج ID الفيديو من أي شكل رابط YouTube
   function ytId(url){
     if(!url) return null;
-    const m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);
-    return m ? m[1] : (/^[\w-]{11}$/.test(url.trim()) ? url.trim() : null);
+    const u = String(url).trim();
+    const m = u.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/);
+    return m ? m[1] : (/^[\w-]{11}$/.test(u) ? u : null);
   }
 
-  const items = VIDEOS.map(v => ({...v, id: ytId(v.youtube)}));
-  const courses = [...new Set(items.map(v => v.course).filter(Boolean))];
-  let active = "الكل";
+  const courses = (typeof COURSES !== "undefined" ? COURSES : []).map(c => ({...c, code: norm(c.code)}));
+  const items = (typeof VIDEOS !== "undefined" ? VIDEOS : []).map(v => ({...v, course: norm(v.course), id: ytId(v.youtube)}));
 
-  document.getElementById("sVideos").textContent = items.filter(v => v.id).length;
+  // أي مادة مذكورة في فيديو بس مو موجودة في COURSES تنضاف تلقائياً
+  items.forEach(v => { if(v.course && !courses.some(c => c.code === v.course)) courses.push({code: v.course, name: ""}); });
+
+  const published = items.filter(v => v.id);
+  document.getElementById("sVideos").textContent = published.length;
   document.getElementById("sCourses").textContent = courses.length;
   document.getElementById("yr").textContent = new Date().getFullYear();
 
-  const chips = document.getElementById("chips");
-  ["الكل", ...courses].forEach(c => {
-    const b = document.createElement("button");
-    b.className = "chip" + (c === active ? " on" : "");
-    b.textContent = c;
-    b.onclick = () => { active = c; [...chips.children].forEach(x => x.classList.toggle("on", x === b)); render(); };
-    chips.appendChild(b);
-  });
+  // المادة المختارة من الرابط (?course=RIS400) عشان تقدر تشارك رابط مادة معيّنة
+  const params = new URLSearchParams(location.search);
+  let active = norm(params.get("course")) || ALL;
+  if(active !== ALL && !courses.some(c => c.code === active)) active = ALL;
 
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const coursesEl = document.getElementById("courses");
+  const countFor = code => items.filter(v => v.course === code && v.id).length;
+  const countLabel = n => n === 0 ? "قريباً" : n === 1 ? "فيديو واحد" : n === 2 ? "فيديوهين" : n <= 10 ? `${n} فيديوهات` : `${n} فيديو`;
+
+  function renderCourses(){
+    const tiles = [{code: ALL, name: "كل الشروحات", n: published.length}, ...courses.map(c => ({...c, n: countFor(c.code)}))];
+    coursesEl.innerHTML = tiles.map(t => `
+      <button type="button" class="course-tile${t.code === ALL ? " all" : ""}" data-code="${esc(t.code)}" aria-pressed="${t.code === active}">
+        <span class="code">${t.code === ALL ? "الكل" : esc(t.code)}</span>
+        ${t.name ? `<span class="name">${esc(t.name)}</span>` : ""}
+        <span class="count">${countLabel(t.n)}</span>
+      </button>`).join("");
+  }
+
+  function setCourse(code, scroll){
+    active = code;
+    const url = new URL(location.href);
+    if(code === ALL) url.searchParams.delete("course"); else url.searchParams.set("course", code);
+    history.replaceState(null, "", url);
+    renderCourses(); render();
+    if(scroll) document.getElementById("videosTitle").scrollIntoView({behavior: "smooth", block: "start"});
+  }
+
+  coursesEl.addEventListener("click", e => {
+    const b = e.target.closest(".course-tile"); if(!b) return;
+    const code = b.dataset.code;
+    setCourse(code === active && code !== ALL ? ALL : code, true);
+  });
 
   function render(){
     const q = document.getElementById("q").value.trim().toLowerCase();
     const list = items.filter(v =>
-      (active === "الكل" || v.course === active) &&
-      (!q || (v.title + " " + v.description + " " + v.course).toLowerCase().includes(q)));
+      (active === ALL || v.course === active) &&
+      (!q || `${v.title} ${v.description} ${v.course}`.toLowerCase().includes(q)));
+
+    const note = document.getElementById("note");
+    const parts = [];
+    if(active !== ALL) parts.push(`المادة: <bdi>${esc(active)}</bdi>`);
+    if(q) parts.push(`البحث: "${esc(q)}"`);
+    note.innerHTML = parts.length ? `${parts.join(" · ")} — ${list.length} نتيجة <button type="button" class="clear" id="clear">إلغاء الفلتر</button>` : "";
+    const clr = document.getElementById("clear");
+    if(clr) clr.onclick = () => { document.getElementById("q").value = ""; setCourse(ALL, false); };
+
     const grid = document.getElementById("grid");
-    if(!list.length){ grid.innerHTML = '<div class="empty">ما فيه نتائج مطابقة</div>'; return; }
-    grid.innerHTML = list.map(v => `
+    if(!list.length){
+      grid.innerHTML = `<div class="empty">${active !== ALL && !q ? "ما فيه شروحات لهذي المادة للحين — قريباً إن شاء الله" : "ما فيه نتائج مطابقة"}</div>`;
+      return;
+    }
+    grid.innerHTML = list.map(v => {
+      const c = courses.find(x => x.code === v.course);
+      return `
       <article class="card">
         ${v.id
-          ? `<button class="thumb" data-id="${v.id}" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)" aria-label="تشغيل ${esc(v.title)}"><span class="play"></span></button>`
+          ? `<button type="button" class="thumb" data-id="${v.id}" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)" aria-label="تشغيل: ${esc(v.title)}"><span class="play" aria-hidden="true"></span></button>`
           : `<div class="thumb soon"><span>قريباً</span></div>`}
         <div class="body">
-          <div class="course">${esc(v.course)}</div>
+          ${v.course ? `<button type="button" class="course-badge" data-code="${esc(v.course)}" title="${esc(c && c.name || v.course)}">${esc(v.course)}</button>` : ""}
           <h3>${esc(v.title)}</h3>
           <p>${esc(v.description)}</p>
         </div>
-      </article>`).join("");
+      </article>`;
+    }).join("");
   }
 
-  const modal = document.getElementById("modal"), player = document.getElementById("player");
+  // ---------- المشغّل ----------
+  const modal = document.getElementById("modal"), player = document.getElementById("player"), closeBtn = document.getElementById("close");
+  let lastFocus = null;
   document.getElementById("grid").addEventListener("click", e => {
+    const badge = e.target.closest(".course-badge");
+    if(badge){ setCourse(badge.dataset.code, true); return; }
     const t = e.target.closest(".thumb[data-id]"); if(!t) return;
-    player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${t.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    lastFocus = t;
+    player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${t.dataset.id}?autoplay=1&rel=0&modestbranding=1" title="مشغّل الفيديو" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
   });
-  function closeModal(){ modal.classList.remove("open"); player.innerHTML = ""; }
-  document.getElementById("close").onclick = closeModal;
+  function closeModal(){
+    if(!modal.classList.contains("open")) return;
+    modal.classList.remove("open"); player.innerHTML = "";
+    document.body.style.overflow = "";
+    if(lastFocus) lastFocus.focus();
+  }
+  closeBtn.onclick = closeModal;
   modal.addEventListener("click", e => { if(e.target === modal) closeModal(); });
-  document.addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
+  document.addEventListener("keydown", e => {
+    if(e.key === "Escape") closeModal();
+    if(e.key === "Tab" && modal.classList.contains("open")){ e.preventDefault(); closeBtn.focus(); }
+  });
+
   document.getElementById("q").addEventListener("input", render);
-  render();
+  renderCourses(); render();
+})();
 </script>
 </body>
 </html>
