@@ -7,7 +7,8 @@
 // name: اسم المادة
 const COURSES = [
   { code: "RISK310", name: "Risk Strategy and Decision Making" },
-  { code: "BIS311", name: "Risk Information Systems" }
+  { code: "BIS311", name: "Risk Information Systems" },
+  { code: "RISK408", name: "Business Continuity Planning" }
 ];
 
 // ---------- الفيديوهات ----------
@@ -50,5 +51,11 @@ const VIDEOS = [
     course: "RISK310",
     description: "مشروع استثماري بأربع نتائج من ربح 3,500 SAR إلى خسارة 1,000 SAR: حساب EMV، وحساب Expected Utility بقراءة القيم من رسم Concave utility function.",
     youtube: "https://youtu.be/l0V8wfb3s_o"
+  },
+  {
+    title: "حل Homework: BIA — Priority Index وتحديد MTD/RTO/RPO",
+    course: "RISK408",
+    description: "حادث إقليمي يعطّل عدة وظائف 12 ساعة: تقييم الأثر على مقياس 1–5 بأوزان Financial و Operational و Reputational و Regulatory، وحساب Priority Index، وتحديد MTD و RTO و RPO لأعلى وظيفتين.",
+    youtube: "https://youtu.be/yhqi3pPPO2s"
   }
 ];
