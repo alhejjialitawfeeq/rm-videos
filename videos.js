@@ -38,5 +38,11 @@ const VIDEOS = [
     course: "RISK310",
     description: "المقارنة بين إطلاق Product A و Product B: حساب EMV وتفسيره، وتحديد Upper و Lower bounds، و One-way sensitivity لو زاد احتمال Low demand بنسبة 10%.",
     youtube: "https://youtu.be/Ow4r4GCacBE"
+  },
+  {
+    title: "حل Worksheet كامل: EMV و Expected Utility لقرار الاستثمار",
+    course: "RISK310",
+    description: "المقارنة بين High-risk stock و Low-risk stock و Savings account بعائد 500 SAR، مع رسوم وساطة 200 SAR و W₀ = 10,000 SAR، واختيار الأفضل حسب EMV و EU.",
+    youtube: "https://youtu.be/C_0DZzBNZiE"
   }
 ];
