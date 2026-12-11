@@ -32,5 +32,11 @@ const VIDEOS = [
     course: "BIS311",
     description: "تدقيق 1,500 تقرير حوادث في Risk Information System وحساب نسبة Completeness و Accuracy و Timeliness و Consistency.",
     youtube: "https://youtu.be/_9j0knLcvz0"
+  },
+  {
+    title: "حل Exercise 3: EMV و Upper/Lower Bounds و Sensitivity Analysis",
+    course: "RISK310",
+    description: "المقارنة بين إطلاق Product A و Product B: حساب EMV وتفسيره، وتحديد Upper و Lower bounds، و One-way sensitivity لو زاد احتمال Low demand بنسبة 10%.",
+    youtube: "https://youtu.be/Ow4r4GCacBE"
   }
 ];
