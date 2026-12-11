@@ -6,9 +6,7 @@
 // code: رمز المادة كما في الجدول الجامعي (مثال: RIS400)
 // name: اسم المادة
 const COURSES = [
-  { code: "RIS400", name: "مثال: Risk Analysis" },
-  { code: "BCM410", name: "مثال: Business Continuity Management" },
-  { code: "RIS420", name: "مثال: Enterprise Risk Management" }
+  { code: "RISK3101", name: "Risk Strategy and Decision Making" }
 ];
 
 // ---------- الفيديوهات ----------
@@ -17,21 +15,9 @@ const COURSES = [
 //          اتركه "" إذا الفيديو لسا ما انرفع — يظهر "قريباً"
 const VIDEOS = [
   {
-    title: "مثال: حل معادلة Expected Loss",
-    course: "RIS400",
-    description: "شرح خطوة بخطوة لحساب الخسارة المتوقعة مع مثال محلول.",
-    youtube: ""
-  },
-  {
-    title: "مثال: حساب RTO و RPO",
-    course: "BCM410",
-    description: "طريقة تحديد RTO و RPO من نتائج BIA.",
-    youtube: ""
-  },
-  {
-    title: "مثال: مصفوفة المخاطر Probability × Impact",
-    course: "RIS420",
-    description: "كيف تقيّم الخطر وتحدد مستواه في المصفوفة.",
+    title: "حل ورقة العمل — Exercise 1: Expected Utility",
+    course: "RISK3101",
+    description: "مقارنة استراتيجيتي High-risk و Low-risk stock مع رسوم وساطة 100 SAR، واختيار الأفضل لمستثمر Risk-averse بدالة U(W) = ln(W) عند W₀ = 2000 SAR.",
     youtube: ""
   }
 ];
