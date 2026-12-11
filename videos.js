@@ -44,5 +44,11 @@ const VIDEOS = [
     course: "RISK310",
     description: "المقارنة بين High-risk stock و Low-risk stock و Savings account بعائد 500 SAR، مع رسوم وساطة 200 SAR و W₀ = 10,000 SAR، واختيار الأفضل حسب EMV و EU.",
     youtube: "https://youtu.be/C_0DZzBNZiE"
+  },
+  {
+    title: "حل Exercise 2: EMV و Expected Utility من Utility Function Graph",
+    course: "RISK310",
+    description: "مشروع استثماري بأربع نتائج من ربح 3,500 SAR إلى خسارة 1,000 SAR: حساب EMV، وحساب Expected Utility بقراءة القيم من رسم Concave utility function.",
+    youtube: "https://youtu.be/l0V8wfb3s_o"
   }
 ];
