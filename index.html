@@ -63,7 +63,7 @@
   .modal{position:fixed;inset:0;background:rgba(5,8,14,.88);display:none;place-items:center;padding:20px;z-index:10}
   .modal.open{display:grid}
   .player{width:min(960px,100%);aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
-  .player iframe{width:100%;height:100%;border:0}
+  .player video{width:100%;height:100%;display:block;background:#000}
   .close{position:absolute;top:18px;left:18px;width:42px;height:42px;border-radius:50%;
     border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:22px;cursor:pointer}
 
@@ -112,18 +112,12 @@
 
 <script src="videos.js"></script>
 <script>
-  // يستخرج ID الفيديو من أي شكل رابط YouTube
-  function ytId(url){
-    if(!url) return null;
-    const m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);
-    return m ? m[1] : (/^[\w-]{11}$/.test(url.trim()) ? url.trim() : null);
-  }
-
-  const items = VIDEOS.map(v => ({...v, id: ytId(v.youtube)}));
+  // الفيديو موجود إذا فيه مسار ملف
+  const items = VIDEOS.map((v, i) => ({...v, idx: i, ok: !!(v.file && v.file.trim())}));
   const courses = [...new Set(items.map(v => v.course).filter(Boolean))];
   let active = "الكل";
 
-  document.getElementById("sVideos").textContent = items.filter(v => v.id).length;
+  document.getElementById("sVideos").textContent = items.filter(v => v.ok).length;
   document.getElementById("sCourses").textContent = courses.length;
   document.getElementById("yr").textContent = new Date().getFullYear();
 
@@ -147,8 +141,8 @@
     if(!list.length){ grid.innerHTML = '<div class="empty">ما فيه نتائج مطابقة</div>'; return; }
     grid.innerHTML = list.map(v => `
       <article class="card">
-        ${v.id
-          ? `<button class="thumb" data-id="${v.id}" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)" aria-label="تشغيل ${esc(v.title)}"><span class="play"></span></button>`
+        ${v.ok
+          ? `<button class="thumb" data-idx="${v.idx}" style="${v.poster ? `background-image:url('${esc(v.poster)}')` : 'background-image:linear-gradient(135deg,#1b2740,#101827)'}" aria-label="تشغيل ${esc(v.title)}"><span class="play"></span></button>`
           : `<div class="thumb soon"><span>قريباً</span></div>`}
         <div class="body">
           <div class="course">${esc(v.course)}</div>
@@ -160,8 +154,9 @@
 
   const modal = document.getElementById("modal"), player = document.getElementById("player");
   document.getElementById("grid").addEventListener("click", e => {
-    const t = e.target.closest(".thumb[data-id]"); if(!t) return;
-    player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${t.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    const t = e.target.closest(".thumb[data-idx]"); if(!t) return;
+    const v = items[+t.dataset.idx];
+    player.innerHTML = `<video src="${esc(v.file)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} controls autoplay playsinline preload="metadata"></video>`;
     modal.classList.add("open");
   });
   function closeModal(){ modal.classList.remove("open"); player.innerHTML = ""; }
