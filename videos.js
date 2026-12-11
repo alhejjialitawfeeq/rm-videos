@@ -6,7 +6,7 @@
 // code: رمز المادة كما في الجدول الجامعي (مثال: RIS400)
 // name: اسم المادة
 const COURSES = [
-  { code: "RISK3101", name: "Risk Strategy and Decision Making" }
+  { code: "RISK310", name: "Risk Strategy and Decision Making" }
 ];
 
 // ---------- الفيديوهات ----------
@@ -16,8 +16,8 @@ const COURSES = [
 const VIDEOS = [
   {
     title: "حل ورقة العمل — Exercise 1: Expected Utility",
-    course: "RISK3101",
+    course: "RISK310",
     description: "مقارنة استراتيجيتي High-risk و Low-risk stock مع رسوم وساطة 100 SAR، واختيار الأفضل لمستثمر Risk-averse بدالة U(W) = ln(W) عند W₀ = 2000 SAR.",
-    youtube: ""
+    youtube: "https://youtu.be/ClPjyA_Jf7Y"
   }
 ];
